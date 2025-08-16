@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Badminton Club - SMK Prestasi</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            transition: all 0.5s ease;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: translateY(0);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .login-logo {
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .login-title {
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .login-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .login-input:focus {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.02);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8787);
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Main App Styles */
+        .main-app {
+            display: none;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-brand {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-content {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Attendance Section */
+        .attendance-section {
+            display: none;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .attendance-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8787);
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .attendance-table {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            color: #fff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+        }
+
+        /* Members Section */
+        .members-section {
+            display: none;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .member-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateX(5px);
+        }
+
+        .member-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #ff8787);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .member-details {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Schedule Section */
+        .schedule-section {
+            display: none;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .schedule-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .schedule-day {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .schedule-time {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+        }
+
+        .schedule-activity {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-box {
+                margin: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 1rem 2rem;
+            color: #fff;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid #4caf50;
+        }
+
+        .notification.error {
+            border-left: 4px solid #f44336;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Container -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-logo">
+                <i class="fas fa-shuttlecock"></i>
+            </div>
+            <h2 class="login-title">Elite Badminton Club</h2>
+            <input type="password" 
+                   class="login-input" 
+                   id="passwordInput" 
+                   placeholder="Masukkan Password (00)"
+                   onkeypress="handleLoginEnter(event)">
+            <button class="login-btn" onclick="login()">
+                <i class="fas fa-sign-in-alt"></i> Masuk
+            </button>
+            <p style="color: rgba(255,255,255,0.7); margin-top: 1rem; font-size: 0.9rem;">
+                Password: 00
+            </p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="main-app" id="mainApp">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-shuttlecock"></i>
+                Elite Badminton Club
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('dashboard')" class="nav-link active">Dashboard</a></li>
+                <li><a href="#" onclick="showSection('attendance')" class="nav-link">Absensi</a></li>
+                <li><a href="#" onclick="showSection('members')" class="nav-link">Anggota</a></li>
+                <li><a href="#" onclick="showSection('schedule')" class="nav-link">Jadwal</a></li>
+                <li><a href="#" onclick="logout()">Keluar</a></li>
+            </ul>
+        </nav>
+
+        <!-- Dashboard Section -->
+        <div class="dashboard fade-in" id="dashboardSection">
+            <h1 style="color: #fff; text-align: center; margin-bottom: 2rem;">
+                Selamat Datang di Elite Badminton Club
+            </h1>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalMembers">0</div>
+                    <div class="stat-label">Total Anggota</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="todayAttendance">0</div>
+                    <div class="stat-label">Hadir Hari Ini</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalSessions">0</div>
+                    <div class="stat-label">Total Sesi</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeMembers">0</div>
+                    <div class="stat-label">Aktif Minggu Ini</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="card-title">Absensi Cepat</h3>
+                    <p class="card-content">
+                        Catat kehadiran dengan mudah dan cepat menggunakan sistem digital kami.
+                    </p>
+                    <button class="btn" onclick="showSection('attendance')">Mulai Absensi</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="card-title">Kelola Anggota</h3>
+                    <p class="card-content">
+                        Kelola data anggota ekskul dengan fitur lengkap dan terorganisir.
+                    </p>
+                    <button class="btn" onclick="showSection('members')">Lihat Anggota</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="card-title">Jadwal Latihan</h3>
+                    <p class="card-content">
+                        Lihat jadwal latihan mingguan dan jangan sampai terlewat!
+                    </p>
+                    <button class="btn" onclick="showSection('schedule')">Lihat Jadwal</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="card-title">Prestasi</h3>
+                    <p class="card-content">
+                        Pantau perkembangan dan prestasi tim badminton kami.
+                    </p>
+                    <button class="btn" onclick="showNotification('Fitur Prestasi segera hadir!')">Coming Soon</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance Section -->
+        <div class="attendance-section" id="attendanceSection">
+            <h2 style="color: #fff; margin-bottom: 2rem;">Absensi Anggota</h2>
+            
+            <div class="attendance-form">
+                <h3 style="color: #fff; margin-bottom: 1rem;">Form Absensi</h3>
+                <div class="form-group">
+                    <label>Nama Anggota</label>
+                    <input type="text" id="attendanceName" placeholder="Masukkan nama anggota">
+                </div>
+                <div class="form-group">
+                    <label>Kelas</label>
+                    <input type="text" id="attendanceClass" placeholder="Contoh: XII RPL 2">
+                </div>
+                <div class="form-group">
+                    <label>Status Kehadiran</label>
+                    <select id="attendanceStatus">
+                        <option value="Hadir">Hadir</option>
+                        <option value="Izin">Izin</option>
+                        <option value="Sakit">Sakit</option>
+                        <option value="Alpa">Alpa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Keterangan (Opsional)</label>
+                    <input type="text" id="attendanceNotes" placeholder="Catatan tambahan">
+                </div>
+                <button class="btn" onclick="addAttendance()">
+                    <i class="fas fa-plus"></i> Tambah Absensi
+                </button>
+                <button class="btn" onclick="exportAttendance()">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+            </div>
+
+            <div class="attendance-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Kelas</th>
+                            <th>Status</th>
+                            <th>Tanggal</th>
+                            <th>Keterangan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody">
+                        <!-- Data akan diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Members Section -->
+        <div class="members-section" id="membersSection">
+            <h2 style="color: #fff; margin-bottom: 2rem;">Daftar Anggota</h2>
+            
+            <div class="attendance-form">
+                <h3 style="color: #fff; margin-bottom: 1rem;">Tambah Anggota Baru</h3>
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="memberName" placeholder="Masukkan nama lengkap">
+                </div>
+                <div class="form-group">
+                    <label>Kelas</label>
+                    <input type="text" id="memberClass" placeholder="Contoh: XII RPL 2">
+                </div>
+                <div class="form-group">
+                    <label>No. HP</label>
+                    <input type="text" id="memberPhone" placeholder="Contoh: 081234567890">
+                </div>
+                <button class="btn" onclick="addMember()">
+                    <i class="fas fa-plus"></i> Tambah Anggota
+                </button>
+            </div>
+
+            <div id="membersList">
+                <!-- Data anggota akan diisi oleh JavaScript -->
+            </div>
+        </div>
+
+        <!-- Schedule Section -->
+        <div class="schedule-section" id="scheduleSection">
+            <h2 style="color: #fff; margin-bottom: 2rem;">Jadwal Latihan</h2>
+            
+            <div class="schedule-card">
+                <div class="schedule-day">Senin</div>
+                <div class="schedule-time">15:30 - 17:00 WIB</div>
+                <div class="schedule-activity">Latihan Teknik Dasar & Pemanasan</div>
+            </div>
+
+            <div class="schedule-card">
+                <div class="schedule-day">Rabu</div>
+                <div class="schedule-time">15:30 - 17:00 WIB</div>
+                <div class="schedule-activity">Latihan Permainan Ganda & Permainan Taktik</div>
+            </div>
+
+            <div class="schedule-card">
+                <div class="schedule-day">Jumat</div>
+                <div class="schedule-time">15:30 - 17:00 WIB</div>
+                <div class="schedule-activity">Latihan Fisik & Mini Tournament</div>
+            </div>
+
+            <div class="schedule-card">
+                <div class="schedule-day">Sabtu</div>
+                <div class="schedule-time">08:00 - 10:00 WIB</div>
+                <div class="schedule-activity">Latihan Intensif & Evaluasi Mingguan</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Data Storage
+        let attendanceData = JSON.parse(localStorage.getItem('attendanceData')) || [];
+        let membersData = JSON.parse(localStorage.getItem('membersData')) || [];
+
+        // Login Functions
+        function login() {
+            const password = document.getElementById('passwordInput').value;
+            if (password === '00') {
+                document.getElementById('loginContainer').style.transform = 'translateY(-100%)';
+                setTimeout(() => {
+                    document.getElementById('loginContainer').style.display = 'none';
+                    document.getElementById('mainApp').style.display = 'block';
+                    showSection('dashboard');
+                    updateStats();
+                }, 500);
+            } else {
+                showNotification('Password salah!', 'error');
+                document.getElementById('passwordInput').style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    document.getElementById('passwordInput').style.animation = '';
+                }, 500);
+            }
+        }
+
+        function handleLoginEnter(event) {
+            if (event.key === 'Enter') {
+                login();
+            }
+        }
+
+        function logout() {
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('loginContainer').style.display = 'flex';
+            document.getElementById('loginContainer').style.transform = 'translateY(0)';
+            document.getElementById('passwordInput').value = '';
+        }
+
+        // Navigation Functions
+        function showSection(section) {
+            const sections = ['dashboard', 'attendance', 'members', 'schedule'];
+            sections.forEach(s => {
+                document.getElementById(s + 'Section').style.display = 'none';
+            });
+            document.getElementById(section + 'Section').style.display = 'block';
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Load appropriate data
+            if (section === 'attendance') {
+                loadAttendanceTable();
+            } else if (section === 'members') {
+                loadMembersList();
+            } else if (section === 'dashboard') {
+                updateStats();
+            }
+        }
+
+        // Attendance Functions
+        function addAttendance() {
+            const name = document.getElementById('attendanceName').value;
+            const className = document.getElementById('attendanceClass').value;
+            const status = document.getElementById('attendanceStatus').value;
+            const notes = document.getElementById('attendanceNotes').value;
+
+            if (!name || !className) {
+                showNotification('Mohon isi nama dan kelas!', 'error');
+                return;
+            }
+
+            const attendance = {
+                id: Date.now(),
+                name: name,
+                class: className,
+                status: status,
+                date: new Date().toLocaleDateString('id-ID'),
+                notes: notes
+            };
+
+            attendanceData.push(attendance);
+            localStorage.setItem('attendanceData', JSON.stringify(attendanceData));
+            
+            // Clear form
+            document.getElementById('attendanceName').value = '';
+            document.getElementById('attendanceClass').value = '';
+            document.getElementById('attendanceNotes').value = '';
+            
+            loadAttendanceTable();
+            updateStats();
+            showNotification('Absensi berhasil ditambahkan!');
+        }
+
+        function loadAttendanceTable() {
+            const tbody = document.getElementById('attendanceTableBody');
+            tbody.innerHTML = '';
+            
+            attendanceData.forEach((item, index) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${item.name}</td>
+                    <td>${item.class}</td>
+                    <td>
+                        <span style="padding: 5px 10px; border-radius: 15px; background: ${getStatusColor(item.status)};">
+                            ${item.status}
+                        </span>
+                    </td>
+                    <td>${item.date}</td>
+                    <td>${item.notes || '-'}</td>
+                    <td>
+                        <button class="btn" style="background: #f44336; padding: 5px 10px;" onclick="deleteAttendance(${item.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+            });
+        }
+
+        function getStatusColor(status) {
+            const colors = {
+                'Hadir': '#4caf50',
+                'Izin': '#ff9800',
+                'Sakit': '#2196f3',
+                'Alpa': '#f44336'
+            };
+            return colors[status] || '#666';
+        }
+
+        function deleteAttendance(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus absensi ini?')) {
+                attendanceData = attendanceData.filter(item => item.id !== id);
+                localStorage.setItem('attendanceData', JSON.stringify(attendanceData));
+                loadAttendanceTable();
+                updateStats();
+                showNotification('Absensi berhasil dihapus!');
+            }
+        }
+
+        function exportAttendance() {
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + "No,Nama,Kelas,Status,Tanggal,Keterangan\n"
+                + attendanceData.map((item, index) => 
+                    `${index + 1},${item.name},${item.class},${item.status},${item.date},${item.notes || ''}`
+                ).join("\n");
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `absensi-badminton-${new Date().toLocaleDateString('id-ID').replace(/\//g, '-')}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Members Functions
+        function addMember() {
+            const name = document.getElementById('memberName').value;
+            const className = document.getElementById('memberClass').value;
+            const phone = document.getElementById('memberPhone').value;
+
+            if (!name || !className) {
+                showNotification('Mohon isi nama dan kelas!', 'error');
+                return;
+            }
+
+            const member = {
+                id: Date.now(),
+                name: name,
+                class: className,
+                phone: phone,
+                joinDate: new Date().toLocaleDateString('id-ID')
+            };
+
+            membersData.push(member);
+            localStorage.setItem('membersData', JSON.stringify(membersData));
+            
+            // Clear form
+            document.getElementById('memberName').value = '';
+            document.getElementById('memberClass').value = '';
+            document.getElementById('memberPhone').value = '';
+            
+            loadMembersList();
+            updateStats();
+            showNotification('Anggota baru berhasil ditambahkan!');
+        }
+
+        function loadMembersList() {
+            const container = document.getElementById('membersList');
+            container.innerHTML = '';
+            
+            membersData.forEach(member => {
+                const memberCard = document.createElement('div');
+                memberCard.className = 'member-card';
+                memberCard.innerHTML = `
+                    <div class="member-avatar">${member.name.charAt(0)}</div>
+                    <div class="member-info">
+                        <div class="member-name">${member.name}</div>
+                        <div class="member-details">
+                            ${member.class} • ${member.phone || 'No HP tidak tersedia'} • Bergabung: ${member.joinDate}
+                        </div>
+                    </div>
+                    <button class="btn" style="background: #f44336;" onclick="deleteMember(${member.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                container.appendChild(memberCard);
+            });
+        }
+
+        function deleteMember(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus anggota ini?')) {
+                membersData = membersData.filter(member => member.id !== id);
+                localStorage.setItem('membersData', JSON.stringify(membersData));
+                loadMembersList();
+                updateStats();
+                showNotification('Anggota berhasil dihapus!');
+            }
+        }
+
+        // Stats Functions
+        function updateStats() {
+            document.getElementById('totalMembers').textContent = membersData.length;
+            
+            const today = new Date().toLocaleDateString('id-ID');
+            const todayAttendance = attendanceData.filter(item => item.date === today && item.status === 'Hadir').length;
+            document.getElementById('todayAttendance').textContent = todayAttendance;
+            
+            document.getElementById('totalSessions').textContent = attendanceData.length;
+            
+            // Active members this week (simplified)
+            const activeMembers = new Set(attendanceData.filter(item => {
+                const itemDate = new Date(item.date.split('/').reverse().join('-'));
+                const today = new Date();
+                const weekAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+                return itemDate >= weekAgo;
+            }).map(item => item.name)).size;
+            document.getElementById('activeMembers').textContent = activeMembers;
+        }
+
+        // Notification Function
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add some demo data if empty
+            if (membersData.length === 0) {
+                membersData = [
+                    {
+                        id: 1,
+                        name: 'Budi Santoso',
+                        class: 'XII RPL 2',
+                        phone: '081234567890',
+                        joinDate: '01/08/2024'
+                    },
+                    {
+                        id: 2,
+                        name: 'Siti Nurhaliza',
+                        class: 'XI TKJ 1',
+                        phone: '082345678901',
+                        joinDate: '01/08/2024'
+                    },
+                    {
+                        id: 3,
+                        name: 'Ahmad Fauzan',
+                        class: 'X MM 3',
+                        phone: '083456789012',
+                        joinDate: '02/08/2024'
+                    }
+                ];
+                localStorage.setItem('membersData', JSON.stringify(membersData));
+            }
+        });
+
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
